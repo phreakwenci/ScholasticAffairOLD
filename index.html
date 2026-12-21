@@ -713,8 +713,7 @@
                 <!-- Contact Form -->
                 <div class="reveal">
                     <form class="space-y-6" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-                        <!-- Get a free key at web3forms.com using contact@scholasticaffair.film, then paste it below -->
-                        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                        <input type="hidden" name="access_key" value="e3d5eebc-6980-444d-bc98-bb44ada4f436">
                         <input type="hidden" name="subject" value="Scholastic Affair website inquiry">
                         <input type="hidden" name="from_name" value="Scholastic Affair Website">
                         <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
@@ -769,7 +768,7 @@
                         <div>
                             <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase mb-3">Connect</p>
                             <div class="flex items-center gap-4">
-                                <a href="mailto:contact@scholasticaffair.film"
+                                <a href="mailto:mdlafilms@gmail.com"
                                     class="w-10 h-10 rounded-full border border-[#c9a227]/30 flex items-center justify-center text-[#c9a227] hover:bg-[#c9a227] hover:text-[#12121a] transition-all duration-300">
                                     <i data-lucide="mail" class="w-4 h-4"></i>
                                 </a>
@@ -879,10 +878,10 @@
             const status = document.getElementById('formStatus');
             const btn = form.querySelector('button[type="submit"]');
             const key = form.querySelector('[name="access_key"]').value;
-            const mailto = 'mailto:contact@scholasticaffair.film';
+            const mailto = 'mailto:mdlafilms@gmail.com';
 
             if (key.startsWith('YOUR_')) {
-                status.innerHTML = 'The form is not connected yet. Please email <a class="text-[#c9a227] underline" href="' + mailto + '">contact@scholasticaffair.film</a>.';
+                status.innerHTML = 'The form is not connected yet. Please email <a class="text-[#c9a227] underline" href="' + mailto + '">mdlafilms@gmail.com</a>.';
                 return;
             }
 
@@ -899,7 +898,7 @@
                 status.textContent = 'Thank you. Your message was sent and we will respond shortly.';
                 form.reset();
             } catch (err) {
-                status.innerHTML = 'Something went wrong. Please email <a class="text-[#c9a227] underline" href="' + mailto + '">contact@scholasticaffair.film</a>.';
+                status.innerHTML = 'Something went wrong. Please email <a class="text-[#c9a227] underline" href="' + mailto + '">mdlafilms@gmail.com</a>.';
             } finally {
                 btn.disabled = false;
             }
