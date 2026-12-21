@@ -5,7 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scholastic Affair | A Short Film by Jan-David Soutar</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Scholastic Affair is a 9-minute 1950s noir thriller set in a rain-slicked campus parking lot, written and directed by Jan-David Soutar. A thesis film from MDLA Films.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Scholastic Affair | A Short Film by Jan-David Soutar">
+    <meta property="og:description" content="A 9-minute period noir thriller about power, secrets, and a stormy night in a campus parking lot.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/Touched_up_Hero_Image-1-Large_Version.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#12121a">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2312121a'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23c9a227' font-family='serif'%3ESA%3C/text%3E%3C/svg%3E">
+        <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -14,7 +22,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         :root {
-            --noir-black: #0a0a0a;
+            --noir-black: #12121a;
             --noir-charcoal: #1a1a2e;
             --noir-navy: #16213e;
             --noir-crimson: #8b2635;
@@ -96,9 +104,27 @@
             z-index: 40;
             background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
                     transparent 0%,
-                    rgba(10, 10, 10, 0.3) 20%,
-                    rgba(10, 10, 10, 0.6) 50%,
-                    rgba(10, 10, 10, 0.9) 100%);
+                    rgba(10, 10, 10, 0) 25%,
+                    rgba(10, 10, 10, 0.25) 60%,
+                    rgba(10, 10, 10, 0.55) 100%);
+        }
+
+        /* Privacy / Terms overlays (CSS-only, opened via #privacy / #terms) */
+        .legal-modal { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(10, 10, 14, 0.96); overflow-y: auto; padding: 4rem 1.5rem; }
+        .legal-modal:target { display: block; }
+        .legal-modal .legal-inner { max-width: 42rem; margin: 0 auto; }
+        .legal-modal h3 { font-family: 'Cinzel', serif; color: #c9a227; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin: 2rem 0 0.5rem; }
+        .legal-modal p, .legal-modal li { color: #d1d5db; line-height: 1.7; font-size: 1rem; }
+        .legal-modal ul { list-style: disc; padding-left: 1.25rem; }
+
+        /* Touch devices have no cursor to follow */
+        @media (hover: none) {
+            .spotlight { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .rain-container { display: none; }
         }
 
         /* Venetian Blind Effect */
@@ -295,15 +321,15 @@
             <!-- Desktop Navigation -->
             <div class="hidden md:flex items-center space-x-8">
                 <a href="#logline"
-                    class="nav-link text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">Logline</a>
+                    class="nav-link text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">Logline</a>
                 <a href="#cast"
-                    class="nav-link text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">Cast</a>
+                    class="nav-link text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">Cast</a>
                 <a href="#about"
-                    class="nav-link text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">About</a>
+                    class="nav-link text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">About</a>
                 <a href="#trailer"
-                    class="nav-link text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">Trailer</a>
+                    class="nav-link text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">Trailer</a>
                 <a href="#contact"
-                    class="nav-link text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">Contact</a>
+                    class="nav-link text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">Contact</a>
             </div>
 
             <!-- Mobile Menu Button -->
@@ -316,32 +342,30 @@
         <div class="mobile-menu md:hidden mt-4" id="mobileMenu">
             <div class="flex flex-col space-y-3 pt-4 border-t border-[#c9a227]/20">
                 <a href="#logline"
-                    class="text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">Logline</a>
+                    class="text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">Logline</a>
                 <a href="#cast"
-                    class="text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">Cast</a>
+                    class="text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">Cast</a>
                 <a href="#about"
-                    class="text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">About</a>
+                    class="text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">About</a>
                 <a href="#trailer"
-                    class="text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">Trailer</a>
+                    class="text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">Trailer</a>
                 <a href="#contact"
-                    class="text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors">Contact</a>
+                    class="text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors">Contact</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="hero"
-        class="relative min-h-screen flex items-center justify-center venetian-blinds overflow-hidden bg-[#0a0a0a]">
-        <div class="absolute inset-0 z-0">
-            <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/Touched_up_Hero_Image-1-Large_Version.png"
+   <section id="hero" class="relative min-h-screen flex items-center justify-center venetian-blinds overflow-hidden bg-[#12121a]">
+    <div class="absolute inset-0 z-0">
+        <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/Touched_up_Hero_Image-1-Large_Version.png"
              alt="MD>LA Films"
-             class="w-full h-full object-cover opacity-60 mix-blend-luminosity"
+             class="w-full h-full object-cover opacity-80" 
              id="heroImage">
-
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-80">
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0a0a0a] via-transparent to-[#0a0a0a] opacity-40"></div>
-        </div>
+        
+        <div class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#12121a] via-transparent to-[#12121a] opacity-25"></div>
+    </div>
 
 
         <!-- Smoke Particles -->
@@ -362,17 +386,17 @@
 
                 <div class="divider mx-auto mb-8"></div>
 
-                <p class="font-cinzel text-sm md:text-base tracking-[0.3em] text-gray-400 uppercase">
+                <p class="font-cinzel text-sm md:text-base tracking-[0.3em] text-gray-300 uppercase">
                     Dramatic Thriller <span class="mx-3 text-[#c9a227]">•</span> 1950s
                     <span class="mx-3 text-[#c9a227]">•</span> 9 Minutes
                 </p>
 
                 <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
                     <a href="#trailer" class="btn-noir px-8 py-3 text-sm tracking-widest uppercase font-cinzel">
-                        Trailer Coming Soon
+                        Watch Trailer
                     </a>
                     <a href="#about"
-                        class="text-xs tracking-widest uppercase text-gray-400 hover:text-[#e8e6e1] transition-colors flex items-center gap-2">
+                        class="text-xs tracking-widest uppercase text-gray-300 hover:text-[#e8e6e1] transition-colors flex items-center gap-2">
                         Learn More <i data-lucide="arrow-down" class="w-4 h-4"></i>
                     </a>
                 </div>
@@ -401,17 +425,17 @@
                 <div class="mt-12 flex items-center justify-center gap-8">
                     <div class="text-center">
                         <p class="font-cinzel text-3xl text-[#c9a227]">9</p>
-                        <p class="text-xs tracking-widest uppercase text-gray-500 mt-1">Minutes</p>
+                        <p class="text-xs tracking-widest uppercase text-gray-400 mt-1">Minutes</p>
                     </div>
                     <div class="divider"></div>
                     <div class="text-center">
                         <p class="font-cinzel text-3xl text-[#c9a227]">1950s</p>
-                        <p class="text-xs tracking-widest uppercase text-gray-500 mt-1">Period</p>
+                        <p class="text-xs tracking-widest uppercase text-gray-400 mt-1">Period</p>
                     </div>
                     <div class="divider"></div>
                     <div class="text-center">
-                        <p class="font-cinzel text-3xl text-[#c9a227]">2026</p>
-                        <p class="text-xs tracking-widest uppercase text-gray-500 mt-1">Release</p>
+                        <p class="font-cinzel text-3xl text-[#c9a227]">Final</p>
+                        <p class="text-xs tracking-widest uppercase text-gray-400 mt-1">Color + Sound</p>
                     </div>
                 </div>
             </div>
@@ -419,95 +443,114 @@
     </section>
 
     <!-- Cast Section -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-        <a href="https://www.imdb.com/name/nm13863024/" target="_blank" class="cast-card group reveal">
-            <div class="relative overflow-hidden aspect-[3/4] mb-4">
-                <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/TYLER_HS_V1.webp"
-                 alt="Tyler Hampton as Grace"
-                 class="cast-image w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60">
-                </div>
-                <div class="absolute bottom-0 left-0 right-0 p-4">
-                    <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Student</p>
-                </div>
+    <section id="cast" class="relative py-24 md:py-32 px-6 bg-gradient-to-b from-[#12121a] via-[#181824] to-[#12121a]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-4 uppercase">Ensemble</p>
+                <h2 class="font-playfair text-4xl md:text-5xl text-[#e8e6e1]">The Cast</h2>
             </div>
-            <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Tyler Hampton</h3>
-            <p class="text-sm text-gray-400 italic">as Grace</p>
-        </a>
 
-        <a href="https://www.imdb.com/name/nm0634393/" target="_blank" class="cast-card group reveal"
-            style="transition-delay: 0.1s;">
-            <div class="relative overflow-hidden aspect-[3/4] mb-4">
-                <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/ELVIS_HS_1.jpeg.webp"
-                 alt="Elvis Nolasco as Professor John"
-                 class="cast-image w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                <!-- Grace -->
+                <div class="cast-card group reveal">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4">
+                        <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/TYLER_HS_V1.jpeg"
+                             alt="Tyler Hampton as Grace"
+                             class="cast-image w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Student</p>
+                        </div>
+                    </div>
+                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Tyler Hampton</h3>
+                    <p class="text-sm text-gray-300 italic">as Grace</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The ambitious student with a dangerous plan.
+                    </p>
                 </div>
-                <div class="absolute bottom-0 left-0 right-0 p-4">
-                    <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Professor</p>
-                </div>
-            </div>
-            <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Elvis Nolasco</h3>
-            <p class="text-sm text-gray-400 italic">as Professor John</p>
-        </a>
 
-        <a href="https://www.imdb.com/name/nm3297699/" target="_blank" class="cast-card group reveal"
-            style="transition-delay: 0.2s;">
-            <div class="relative overflow-hidden aspect-[3/4] mb-4">
-                <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/ADALGIZA_CHERMONT_V1.webp"
-                 alt="Adalgiza Chermont as Claudia"
-                 class="cast-image w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60">
+                <!-- Professor John -->
+                <div class="cast-card group reveal" style="transition-delay: 0.1s;">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4">
+                        <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/ELVIS_HS_1.jpeg.png"
+                             alt="Elvis Nolasco as Professor John"
+                             class="cast-image w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Professor</p>
+                        </div>
+                    </div>
+                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Elvis Nolasco</h3>
+                    <p class="text-sm text-gray-300 italic">as Professor John</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The calculating professor hiding a secret.</p>
                 </div>
-                <div class="absolute bottom-0 left-0 right-0 p-4">
-                    <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Wife</p>
-                </div>
-            </div>
-            <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Adalgiza Chermont</h3>
-            <p class="text-sm text-gray-400 italic">as Claudia</p>
-        </a>
 
-        <a href="https://www.imdb.com/name/nm1677615/" target="_blank" class="cast-card group reveal"
-            style="transition-delay: 0.3s;">
-            <div class="relative overflow-hidden aspect-[3/4] mb-4">
-                <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/ERIC_HS_1.webp"
-                 alt="Eric B. Anthony as Bobby"
-                 class="cast-image w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60">
+                <!-- Claudia -->
+                <div class="cast-card group reveal" style="transition-delay: 0.2s;">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4">
+                        <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/ADALGIZA_CHERMONT_V1.JPG"
+                             alt="Adalgiza Chermont as Claudia"
+                             class="cast-image w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Wife</p>
+                        </div>
+                    </div>
+                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Adalgiza Chermont</h3>
+                    <p class="text-sm text-gray-300 italic">as Claudia</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">Whose arrival changes everything.</p>
                 </div>
-                <div class="absolute bottom-0 left-0 right-0 p-4">
-                    <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Disruptor</p>
-                </div>
-            </div>
-            <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Eric B. Anthony</h3>
-            <p class="text-sm text-gray-400 italic">as Bobby</p>
-        </a>
 
-        <a href="https://www.imdb.com/name/nm1384200/" target="_blank" class="cast-card group reveal"
-            style="transition-delay: 0.4s;">
-            <div class="relative overflow-hidden aspect-[3/4] mb-4">
-                <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/CLENT_BOWERS_1.webp"
-                 alt="Clent Bowers as Mr. Puck"
-                 class="cast-image w-full h-full object-cover">
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-60">
+                <!-- Bobby -->
+                <div class="cast-card group reveal" style="transition-delay: 0.3s;">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4">
+                        <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/ERIC_HS_1.jpg"
+                             alt="Eric B. Anthony as Bobby"
+                             class="cast-image w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Disruptor</p>
+                        </div>
+                    </div>
+                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Eric B. Anthony</h3>
+                    <p class="text-sm text-gray-300 italic">as Bobby</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The charming disruptor caught in the
+                        crossfire.</p>
                 </div>
-                <div class="absolute bottom-0 left-0 right-0 p-4">
-                    <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Observer</p>
+
+                <!-- Mr. Puck -->
+                <div class="cast-card group reveal" style="transition-delay: 0.4s;">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4">
+                        <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/CLENT_BOWERS_1.jpg"
+                             alt="Clent Bowers as Mr. Puck"
+                             class="cast-image w-full h-full object-cover">
+                        <div
+                            class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Observer</p>
+                        </div>
+                    </div>
+                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Clent Bowers</h3>
+                    <p class="text-sm text-gray-300 italic">as Mr. Puck</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The omniscient observer lurking at the edge of
+                        the night.</p>
                 </div>
             </div>
-            <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Clent Bowers</h3>
-            <p class="text-sm text-gray-400 italic">as Mr. Puck</p>
-        </a>
-    </div>
+        </div>
     </section>
 
-    <!-- About Film Section -->
     <!-- About Film Section -->
     <section id="about" class="relative py-24 md:py-32 px-6">
         <div class="max-w-6xl mx-auto">
             <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
-
-                <!-- Left Column: Text -->
                 <div class="reveal">
                     <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-8 uppercase">The Film</p>
 
@@ -515,7 +558,7 @@
                         A Thesis Film in <span class="italic text-[#8b2635]">Final Post-Production</span>
                     </h2>
 
-                    <div class="space-y-6 text-gray-400 leading-relaxed">
+                    <div class="space-y-6 text-gray-300 leading-relaxed">
                         <p>
                             <span class="text-[#e8e6e1] font-semibold">Scholastic Affair</span> is a 9-minute dramatic
                             thriller that unfolds in real-time on a stormy night, weaving together themes of gender,
@@ -524,8 +567,7 @@
                         <p>
                             Drawing from the shadow-soaked aesthetic of classic noir and the psychological intensity of
                             Tennessee Williams, the film examines campus politics through a lens of moral
-                            ambiguity; where every character believes themselves justified, and no one escapes
-                            unscathed.
+                            ambiguity; where every character believes themselves justified, and no one escapes unscathed.
                         </p>
                         <p>
                             Shot in meticulous period detail, the parking lot becomes a stage for power dynamics:
@@ -554,55 +596,56 @@
                     </div>
                 </div>
 
-                <!-- Right Column: Image + Team -->
-                <div class="reveal" style="transition-delay: 0.2s;">
+<div class="reveal" style="transition-delay: 0.2s;">
+    <div class="relative p-1 border border-[#c9a227]/30">
+        <div class="relative overflow-hidden aspect-video">
+            <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/Touched_up_Hero_Image-1-Large_Version.png"
+                 alt="Behind the scenes"
+                 class="w-full h-full object-cover opacity-95 venetian-blinds"
+                 id="behind-the-scenes">
+        </div>
+    </div>
+</div>
 
-                    <!-- Image with gold shadow border — no positioning hacks -->
-                    <div class="venetian-blinds">
-                        <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/Touched_up_Hero_Image-1-Large_Version.png"
-                         alt="Behind the scenes"
-                         class="w-full block opacity-80"
-                         style="box-shadow: -8px 8px 0px rgba(201, 162, 39, 0.25);">
-                    </div>
+        <div class="absolute -bottom-2 -right-2 w-full h-full border border-[#c9a227]/20 -z-10"></div>
+    </div>
+</div>
+
                     <!-- Team -->
-                    <div class="mt-12 max-w-lg">
-                        <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-6 uppercase">
-                            Creative Team
+                    <div class="mt-12">
+                        <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-6 uppercase">Creative Team
                         </p>
 
                         <div class="space-y-4">
                             <div class="flex justify-between items-center py-3 border-b border-[#c9a227]/10">
-                                <span class="text-gray-400 text-sm">Writer / Director</span>
+                                <span class="text-gray-300 text-sm">Writer / Director</span>
                                 <span class="text-[#e8e6e1] font-cinzel text-sm">Jan-David Soutar</span>
                             </div>
-
                             <div class="flex justify-between items-center py-3 border-b border-[#c9a227]/10">
-                                <span class="text-gray-400 text-sm">Cinematographer</span>
+                                <span class="text-gray-300 text-sm">Cinematographer</span>
                                 <span class="text-[#e8e6e1] font-cinzel text-sm tracking-wider">Josh Ratti</span>
                             </div>
-
                             <div class="flex justify-between items-center py-3 border-b border-[#c9a227]/10">
-                                <span class="text-gray-400 text-sm">Editor</span>
+                                <span class="text-gray-300 text-sm">Editor</span>
                                 <span class="text-[#e8e6e1] font-cinzel text-sm tracking-wider">Audrey Kuehl</span>
                             </div>
-
-                            <div class="flex justify-between items-start py-3 border-b border-[#c9a227]/10">
-                                <span class="text-gray-400 text-sm mt-1">Producer(s)</span>
-                                <span class="text-[#e8e6e1] font-cinzel text-sm tracking-wider text-right max-w-[200px]">
-                                Jan-David Soutar, Scott Tan, Megan Rippey
-                            </span>
+                            <div class="flex justify-between items-center py-3 border-b border-[#c9a227]/10">
+                                <span class="text-gray-300 text-sm">Producer(s)</span>
+                                <span class="text-[#e8e6e1] font-cinzel text-sm tracking-wider">Jan-David Soutar, Scott Tan, Megan Rippey</span>
                             </div>
-
                             <div class="flex justify-between items-center py-3">
-                                <span class="text-gray-400 text-sm">Original Score</span>
+                                <span class="text-gray-300 text-sm">Original Score</span>
                                 <span class="text-[#e8e6e1] font-cinzel text-sm tracking-wider">Courtesy of Numero Group</span>
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Trailer Section -->
-    <section id="trailer" class="relative py-24 md:py-32 px-6 bg-[#0d0d15]">
+    <section id="trailer" class="relative py-24 md:py-32 px-6 bg-[#181824]">
         <div class="max-w-5xl mx-auto text-center">
             <div class="reveal">
                 <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-8 uppercase">Preview</p>
@@ -610,39 +653,35 @@
                 <h2 class="font-playfair text-4xl md:text-5xl text-[#e8e6e1] mb-12">Watch the Trailer</h2>
 
                 <!-- Video Placeholder -->
-                <div class="relative aspect-video bg-[#1a1a2e] rounded-sm overflow-hidden group cursor-pointer"
-                    id="videoPlaceholder">
-
-                    <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/CLAPBOARD_2.png"
+            <div class="relative aspect-video bg-[#1a1a2e] rounded-sm overflow-hidden group cursor-pointer" id="videoPlaceholder">
+            
+                <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/CLAPBOARD_2.png"
                                      alt="Trailer thumbnail"
-                                     class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500">
-
-                    <div class="absolute inset-0 flex items-center justify-center z-30">
-                        <div
-                            class="w-20 h-20 md:w-24 md:h-24 rounded-full border-2 border-[#c9a227] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                            <div
-                                class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#c9a227]/10 flex items-center justify-center">
-                                <i data-lucide="play" class="w-8 h-8 md:w-10 md:h-10 text-[#c9a227] ml-1"></i>
-                            </div>
-                        </div>
-                    </div>
-
+                                     class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500">
+            
+                <div class="absolute inset-0 flex items-center justify-center z-30">
                     <div
-                        class="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-[#0a0a0a]/60 to-transparent z-30">
-                        <p class="font-cinzel text-sm tracking-widest text-[#c9a227] uppercase mb-2">Fine Cut</p>
-                        <p class="text-xs text-gray-400">Access via Vimeo or Google Drive • Password protected</p>
-                    </div>
-
-                    <div class="absolute inset-0 flex items-center justify-center bg-[#0a0a0a]/40 group-hover:bg-[#0a0a0a]/20 transition-colors z-20"
-                        id="comingSoonOverlay">
-                        <div class="text-center">
-                            <p class="font-playfair text-2xl md:text-3xl text-[#e8e6e1] mb-2 drop-shadow-lg">Coming Soon
-                            </p>
-                            <p class="text-sm text-gray-400 drop-shadow-md">Final color and sound in progress</p>
+                        class="w-20 h-20 md:w-24 md:h-24 rounded-full border-2 border-[#c9a227] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#c9a227]/10 flex items-center justify-center">
+                            <i data-lucide="play" class="w-8 h-8 md:w-10 md:h-10 text-[#c9a227] ml-1"></i>
                         </div>
                     </div>
-                </div> ```
-                <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs text-gray-500">
+                </div>
+            
+                <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-[#12121a]/60 to-transparent z-30">
+                    <p class="font-cinzel text-sm tracking-widest text-[#c9a227] uppercase mb-2">Fine Cut</p>
+                    <p class="text-xs text-gray-300">Access via Vimeo or Google Drive • Password protected</p>
+                </div>
+            
+                <div class="absolute inset-0 flex items-center justify-center bg-[#12121a]/40 group-hover:bg-[#12121a]/20 transition-colors z-20"
+                    id="comingSoonOverlay">
+                    <div class="text-center">
+                        <p class="font-playfair text-2xl md:text-3xl text-[#e8e6e1] mb-2 drop-shadow-lg">Coming Soon</p>
+                        <p class="text-sm text-gray-300 drop-shadow-md">Final color and sound in progress</p>
+                    </div>
+                </div>
+            </div> ```
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs text-gray-400">
                     <span class="flex items-center gap-2">
                         <i data-lucide="lock" class="w-3 h-3"></i>
                         Password Protected
@@ -662,105 +701,61 @@
             <div class="text-center mb-12 reveal">
                 <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-4 uppercase">Recognition</p>
                 <h2 class="font-playfair text-3xl md:text-4xl text-[#e8e6e1]">Festival Circuit</h2>
-                <p class="text-gray-500 text-sm mt-4">Submissions opening 2026 • Watch this space</p>
-            </div>
-
-            <!-- Laurel Placeholders -->
-            <div class="grid grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center opacity-30">
-                <div class="laurel text-center">
-                    <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-2 fill-current text-[#c9a227]">
-                        <path
-                            d="M50 5 C30 5, 15 25, 15 45 C15 65, 35 85, 50 95 C65 85, 85 65, 85 45 C85 25, 70 5, 50 5 Z" />
-                        <text x="50" y="55" text-anchor="middle" font-size="8" fill="#0a0a0a">OFFICIAL</text>
-                    </svg>
-                    <p class="text-xs tracking-widest">SELECTION</p>
-                </div>
-                <div class="laurel text-center">
-                    <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-2 fill-current text-[#c9a227]">
-                        <path
-                            d="M50 5 C30 5, 15 25, 15 45 C15 65, 35 85, 50 95 C65 85, 85 65, 85 45 C85 25, 70 5, 50 5 Z" />
-                        <text x="50" y="55" text-anchor="middle" font-size="8" fill="#0a0a0a">BEST</text>
-                    </svg>
-                    <p class="text-xs tracking-widest">SHORT</p>
-                </div>
-                <div class="laurel text-center">
-                    <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-2 fill-current text-[#c9a227]">
-                        <path
-                            d="M50 5 C30 5, 15 25, 15 45 C15 65, 35 85, 50 95 C65 85, 85 65, 85 45 C85 25, 70 5, 50 5 Z" />
-                        <text x="50" y="55" text-anchor="middle" font-size="8" fill="#0a0a0a">SPECIAL</text>
-                    </svg>
-                    <p class="text-xs tracking-widest">JURY</p>
-                </div>
-                <div class="laurel text-center">
-                    <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-2 fill-current text-[#c9a227]">
-                        <path
-                            d="M50 5 C30 5, 15 25, 15 45 C15 65, 35 85, 50 95 C65 85, 85 65, 85 45 C85 25, 70 5, 50 5 Z" />
-                        <text x="50" y="55" text-anchor="middle" font-size="8" fill="#0a0a0a">AUDIENCE</text>
-                    </svg>
-                    <p class="text-xs tracking-widest">CHOICE</p>
-                </div>
-                <div class="laurel text-center">
-                    <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-2 fill-current text-[#c9a227]">
-                        <path
-                            d="M50 5 C30 5, 15 25, 15 45 C15 65, 35 85, 50 95 C65 85, 85 65, 85 45 C85 25, 70 5, 50 5 Z" />
-                        <text x="50" y="55" text-anchor="middle" font-size="8" fill="#0a0a0a">BEST</text>
-                    </svg>
-                    <p class="text-xs tracking-widest">ACTRESS</p>
-                </div>
-                <div class="laurel text-center">
-                    <svg viewBox="0 0 100 100" class="w-16 h-16 mx-auto mb-2 fill-current text-[#c9a227]">
-                        <path
-                            d="M50 5 C30 5, 15 25, 15 45 C15 65, 35 85, 50 95 C65 85, 85 65, 85 45 C85 25, 70 5, 50 5 Z" />
-                        <text x="50" y="55" text-anchor="middle" font-size="8" fill="#0a0a0a">BEST</text>
-                    </svg>
-                    <p class="text-xs tracking-widest">DIRECTOR</p>
-                </div>
+                <p class="text-gray-300 text-sm mt-4 max-w-xl mx-auto leading-relaxed">Scholastic Affair is finishing its festival-ready cut. Programmers and press can request a private screener below.</p>
+                <a href="#contact" class="inline-block mt-6 text-xs tracking-widest uppercase text-[#c9a227] border border-[#c9a227]/40 px-6 py-3 hover:bg-[#c9a227] hover:text-[#12121a] transition-colors">Request a Screener</a>
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="relative py-24 md:py-32 px-6 bg-gradient-to-b from-[#0a0a0a] to-[#0d0d15]">
+    <section id="contact" class="relative py-24 md:py-32 px-6 bg-gradient-to-b from-[#12121a] to-[#181824]">
         <div class="max-w-4xl mx-auto">
             <div class="text-center mb-12 reveal">
                 <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-4 uppercase">Inquiries</p>
                 <h2 class="font-playfair text-4xl md:text-5xl text-[#e8e6e1] mb-6">Get in Touch</h2>
-                <p class="text-gray-400 max-w-xl mx-auto">For festival coordinators, press inquiries, or screening
+                <p class="text-gray-300 max-w-xl mx-auto">For festival coordinators, press inquiries, or screening
                     requests.</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-12">
                 <!-- Contact Form -->
                 <div class="reveal">
-                    <form class="space-y-6" id="contactForm" action="https://formspree.io/f/mbdaaken" method="POST">
+                    <form class="space-y-6" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                        <!-- Get a free key at web3forms.com using contact@scholasticaffair.film, then paste it below -->
+                        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+                        <input type="hidden" name="subject" value="Scholastic Affair website inquiry">
+                        <input type="hidden" name="from_name" value="Scholastic Affair Website">
+                        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
                         <div>
-                            <label class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Name</label>
-                            <input type="text" name="name" required
+                            <label for="cf-name" class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Name</label>
+                            <input type="text" id="cf-name" name="name" autocomplete="name" required
                                    class="w-full px-4 py-3 text-[#e8e6e1] text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Email</label>
-                            <input type="email" name="email" required
+                            <label for="cf-email" class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Email</label>
+                            <input type="email" id="cf-email" name="email" autocomplete="email" required
                                    class="w-full px-4 py-3 text-[#e8e6e1] text-sm">
                         </div>
                         <div>
-                            <label class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Inquiry Type</label>
-                            <select name="type" class="w-full px-4 py-3 text-[#e8e6e1] text-sm bg-transparent border border-[#c9a227]/20">
-                                <option value="" class="bg-[#0a0a0a]">Select...</option>
-                                <option value="festival" class="bg-[#0a0a0a]">Festival Submission</option>
-                                <option value="press" class="bg-[#0a0a0a]">Press / Media</option>
-                                <option value="screening" class="bg-[#0a0a0a]">Screening Request</option>
-                                <option value="other" class="bg-[#0a0a0a]">Other</option>
+                            <label for="cf-type" class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Inquiry Type</label>
+                            <select id="cf-type" name="inquiry_type" class="w-full px-4 py-3 text-[#e8e6e1] text-sm bg-transparent border border-[#c9a227]/20">
+                                <option value="" class="bg-[#12121a]">Select...</option>
+                                <option value="festival" class="bg-[#12121a]">Festival Submission</option>
+                                <option value="press" class="bg-[#12121a]">Press / Media</option>
+                                <option value="screening" class="bg-[#12121a]">Screening Request</option>
+                                <option value="other" class="bg-[#12121a]">Other</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Message</label>
-                            <textarea name="message" rows="4" required
+                            <label for="cf-message" class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Message</label>
+                            <textarea id="cf-message" name="message" rows="4" required
                                       class="w-full px-4 py-3 text-[#e8e6e1] text-sm resize-none"></textarea>
                         </div>
-                        <button type="submit" id="submitBtn" class="btn-noir w-full py-4 text-sm tracking-widest uppercase font-cinzel">
+                        <button type="submit" class="btn-noir w-full py-4 text-sm tracking-widest uppercase font-cinzel">
                             Send Message
                         </button>
+                        <p id="formStatus" class="text-sm text-gray-300 min-h-[1.5rem]" role="status" aria-live="polite"></p>
+                        <p class="text-xs text-gray-400">By sending this message you agree to our <a href="#privacy" class="underline hover:text-[#e8e6e1]">Privacy Policy</a>.</p>
                     </form>
                 </div>
 
@@ -770,52 +765,27 @@
                         <div>
                             <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase mb-3">Director</p>
                             <p class="text-[#e8e6e1] font-playfair text-xl">Jan-David Soutar</p>
-                            <p class="text-gray-500 text-sm mt-1">Writer / Director</p>
+                            <p class="text-gray-400 text-sm mt-1">Writer / Director</p>
                         </div>
 
                         <div>
                             <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase mb-3">Production</p>
                             <p class="text-[#e8e6e1]">MDLA Films</p>
-                            <p class="text-gray-500 text-sm mt-1">Thesis Film Production</p>
+                            <p class="text-gray-400 text-sm mt-1">Thesis Film Production</p>
                         </div>
 
                         <div>
-                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase mb-3"><div>
-                                <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase mb-3">Connect</p>
-                                <div class="flex items-center gap-4">
-                                    <a href="https://www.instagram.com/mdla_films" target="_blank"
-                                        class="w-10 h-10 rounded-full border border-[#c9a227]/30 flex items-center justify-center text-[#c9a227] hover:bg-[#c9a227] hover:text-[#0a0a0a] transition-all duration-300"
-                                        title="Instagram">
-                                        <i data-lucide="instagram" class="w-4 h-4"></i>
-                                    </a>
-                            
-                                    <a href="https://youtube.com/@mdlafilms" target="_blank"
-                                        class="w-10 h-10 rounded-full border border-[#c9a227]/30 flex items-center justify-center text-[#c9a227] hover:bg-[#c9a227] hover:text-[#0a0a0a] transition-all duration-300"
-                                        title="Vimeo">
-                                        <i data-lucide="video" class="w-4 h-4"></i>
-                                    </a>
-                            
-                                    <a href="https://jandavidsoutar.com" target="_blank"
-                                        class="w-10 h-10 rounded-full border border-[#c9a227]/30 flex items-center justify-center text-[#c9a227] hover:bg-[#c9a227] hover:text-[#0a0a0a] transition-all duration-300"
-                                        title="Director's Website">
-                                        <i data-lucide="film" class="w-4 h-4"></i>
-                                    </a>
-                            
-                                    <a href="https://www.imdb.com/title/tt34992231" target="_blank"
-                                        class="w-10 h-10 rounded-full border border-[#c9a227]/30 flex items-center justify-center text-[#c9a227] hover:bg-[#c9a227] hover:text-[#0a0a0a] transition-all duration-300"
-                                        title="IMDb Project Page">
-                                        <span class="text-[9px] font-bold tracking-tighter">IMDb</span>
-                                    </a>
-                            
-                                    <a href="mailto:mdlafilms@gmail.com"
-                                        class="w-10 h-10 rounded-full border border-[#c9a227]/30 flex items-center justify-center text-[#c9a227] hover:bg-[#c9a227] hover:text-[#0a0a0a] transition-all duration-300"
-                                        title="Email Inquiries">
-                                        <i data-lucide="mail" class="w-4 h-4"></i>
-                                    </a>
-                                </div>
+                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase mb-3">Connect</p>
+                            <div class="flex items-center gap-4">
+                                <a href="mailto:contact@scholasticaffair.film"
+                                    class="w-10 h-10 rounded-full border border-[#c9a227]/30 flex items-center justify-center text-[#c9a227] hover:bg-[#c9a227] hover:text-[#12121a] transition-all duration-300">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </a>
                             </div>
+                        </div>
+
                         <div class="pt-8 border-t border-[#c9a227]/10">
-                            <p class="text-xs text-gray-500 leading-relaxed">
+                            <p class="text-xs text-gray-400 leading-relaxed">
                                 For press kits, high-resolution stills, and screener access, please contact us directly.
                                 Festival programmers may request password-protected viewing links.
                             </p>
@@ -831,14 +801,71 @@
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <div class="text-center md:text-left">
                 <p class="font-cinzel text-sm tracking-widest text-[#c9a227]">SCHOLASTIC AFFAIR</p>
-                <p class="text-xs text-gray-500 mt-1">© 2026 Jan-David Soutar. All rights reserved.</p>
+                <p class="text-xs text-gray-400 mt-1">© 2026 Jan-David Soutar. All rights reserved.</p>
             </div>
-            <div class="flex items-center gap-6 text-xs text-gray-500">
-                <a href="#" class="hover:text-[#e8e6e1] transition-colors">Privacy</a>
-                <a href="#" class="hover:text-[#e8e6e1] transition-colors">Terms</a>
+            <div class="flex items-center gap-6 text-xs text-gray-300">
+                <a href="#privacy" class="hover:text-[#e8e6e1] transition-colors">Privacy</a>
+                <a href="#terms" class="hover:text-[#e8e6e1] transition-colors">Terms</a>
             </div>
         </div>
     </footer>
+
+    <!-- Privacy Policy -->
+    <div id="privacy" class="legal-modal" role="dialog" aria-label="Privacy Policy">
+        <div class="legal-inner">
+            <a href="#" class="text-xs tracking-widest uppercase text-[#c9a227]">&larr; Close</a>
+            <h2 class="font-playfair text-3xl text-[#e8e6e1] mt-6">Privacy Policy</h2>
+            <p class="text-sm mt-2">Last updated: December 21, 2026</p>
+
+            <h3>What we collect</h3>
+            <p>If you use the contact form, we receive the name, email address, inquiry type, and message you submit. We do not run advertising trackers on this site.</p>
+
+            <h3>How we use it</h3>
+            <p>We use your information only to respond to your inquiry, including festival, press, and screening requests. We do not sell or rent your information.</p>
+
+            <h3>Email lists</h3>
+            <p>If we offer email updates, we will add you only with your consent. Every message will include an unsubscribe link, and you can opt out at any time.</p>
+
+            <h3>Service providers</h3>
+            <p>Form submissions are delivered through a third-party form service, and this site loads fonts and icons from third-party providers (such as Google Fonts), which may receive your IP address when the page loads. Email-list tools, if used, will process your email address on our behalf.</p>
+
+            <h3>Retention and your choices</h3>
+            <p>We keep inquiries only as long as needed to respond and keep records of the film's business. You may ask us to access, correct, or delete your information at any time by emailing contact@scholasticaffair.film.</p>
+
+            <h3>Children</h3>
+            <p>This site is not directed to children under 13, and we do not knowingly collect their information.</p>
+
+            <h3>Contact</h3>
+            <p>Questions about this policy: contact@scholasticaffair.film.</p>
+        </div>
+    </div>
+
+    <!-- Terms of Use -->
+    <div id="terms" class="legal-modal" role="dialog" aria-label="Terms of Use">
+        <div class="legal-inner">
+            <a href="#" class="text-xs tracking-widest uppercase text-[#c9a227]">&larr; Close</a>
+            <h2 class="font-playfair text-3xl text-[#e8e6e1] mt-6">Terms of Use</h2>
+            <p class="text-sm mt-2">Last updated: December 21, 2026</p>
+
+            <h3>Ownership</h3>
+            <p>The film Scholastic Affair, along with this site's text, photographs, stills, artwork, and design, is owned by Jan-David Soutar and its contributors and is protected by copyright. All rights reserved.</p>
+
+            <h3>Permitted use</h3>
+            <p>You may view this site for personal, non-commercial purposes. Press may use promotional stills and descriptions to cover the film. Any other reproduction, distribution, or use requires written permission.</p>
+
+            <h3>Screeners</h3>
+            <p>Password-protected viewing links are provided for evaluation only. Please do not share, download, record, or publicly post them or their passwords.</p>
+
+            <h3>Disclaimer</h3>
+            <p>This site is provided "as is" without warranties of any kind. We are not liable for damages arising from your use of the site or from third-party links.</p>
+
+            <h3>Changes</h3>
+            <p>We may update these terms and the Privacy Policy from time to time. Continued use of the site means you accept the current version.</p>
+
+            <h3>Contact</h3>
+            <p>contact@scholasticaffair.film</p>
+        </div>
+    </div>
 
     <script>
         // Initialize Lucide icons
@@ -890,9 +917,9 @@
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
             if (window.scrollY > 100) {
-                navbar.classList.add('bg-[#0a0a0a]/95', 'backdrop-blur-sm', 'border-b', 'border-[#c9a227]/10');
+                navbar.classList.add('bg-[#12121a]/95', 'backdrop-blur-sm', 'border-b', 'border-[#c9a227]/10');
             } else {
-                navbar.classList.remove('bg-[#0a0a0a]/95', 'backdrop-blur-sm', 'border-b', 'border-[#c9a227]/10');
+                navbar.classList.remove('bg-[#12121a]/95', 'backdrop-blur-sm', 'border-b', 'border-[#c9a227]/10');
             }
         });
 
@@ -910,43 +937,38 @@
             });
         });
 
-         // Form submission
-// Form submission with Formspree AJAX
-const contactForm = document.getElementById('contactForm');
-const submitBtn = document.getElementById('submitBtn');
+         // Form submission (Web3Forms), with email fallback
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const status = document.getElementById('formStatus');
+            const btn = form.querySelector('button[type="submit"]');
+            const key = form.querySelector('[name="access_key"]').value;
+            const mailto = 'mailto:contact@scholasticaffair.film';
 
-contactForm.addEventListener('submit', async (e) => {
-e.preventDefault();
+            if (key.startsWith('YOUR_')) {
+                status.innerHTML = 'The form is not connected yet. Please email <a class="text-[#c9a227] underline" href="' + mailto + '">contact@scholasticaffair.film</a>.';
+                return;
+            }
 
-// Change button state
-const originalBtnText = submitBtn.innerText;
-submitBtn.innerText = 'SENDING...';
-submitBtn.disabled = true;
-
-const data = new FormData(contactForm);
-
-try {
-const response = await fetch(contactForm.action, {
-method: 'POST',
-body: data,
-headers: {
-'Accept': 'application/json'
-}
-});
-
-if (response.ok) {
-alert('Thank you for your inquiry. We will respond shortly.');
-contactForm.reset();
-} else {
-alert('Oops! There was a problem submitting your form. Please try again.');
-}
-} catch (error) {
-alert('Error connecting to the server. Please check your connection.');
-} finally {
-submitBtn.innerText = originalBtnText;
-submitBtn.disabled = false;
-}
-});
+            btn.disabled = true;
+            status.textContent = 'Sending...';
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(form)
+                });
+                const data = await res.json();
+                if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
+                status.textContent = 'Thank you. Your message was sent and we will respond shortly.';
+                form.reset();
+            } catch (err) {
+                status.innerHTML = 'Something went wrong. Please email <a class="text-[#c9a227] underline" href="' + mailto + '">contact@scholasticaffair.film</a>.';
+            } finally {
+                btn.disabled = false;
+            }
+        });
 
          // Video placeholder click
         document.getElementById('videoPlaceholder').addEventListener('click', () => {
@@ -958,7 +980,6 @@ submitBtn.disabled = false;
             }
         });
     </script>
-    
 </body>
 
 </html>
