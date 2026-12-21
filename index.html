@@ -109,14 +109,6 @@
                     rgba(10, 10, 10, 0.55) 100%);
         }
 
-        /* Privacy / Terms overlays (CSS-only, opened via #privacy / #terms) */
-        .legal-modal { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(10, 10, 14, 0.96); overflow-y: auto; padding: 4rem 1.5rem; }
-        .legal-modal:target { display: block; }
-        .legal-modal .legal-inner { max-width: 42rem; margin: 0 auto; }
-        .legal-modal h3 { font-family: 'Cinzel', serif; color: #c9a227; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; margin: 2rem 0 0.5rem; }
-        .legal-modal p, .legal-modal li { color: #d1d5db; line-height: 1.7; font-size: 1rem; }
-        .legal-modal ul { list-style: disc; padding-left: 1.25rem; }
-
         /* Touch devices have no cursor to follow */
         @media (hover: none) {
             .spotlight { display: none; }
@@ -755,7 +747,7 @@
                             Send Message
                         </button>
                         <p id="formStatus" class="text-sm text-gray-300 min-h-[1.5rem]" role="status" aria-live="polite"></p>
-                        <p class="text-xs text-gray-400">By sending this message you agree to our <a href="#privacy" class="underline hover:text-[#e8e6e1]">Privacy Policy</a>.</p>
+                        <p class="text-xs text-gray-400">By sending this message you agree to our <a href="privacy.html" class="underline hover:text-[#e8e6e1]">Privacy Policy</a>.</p>
                     </form>
                 </div>
 
@@ -804,68 +796,11 @@
                 <p class="text-xs text-gray-400 mt-1">© 2026 Jan-David Soutar. All rights reserved.</p>
             </div>
             <div class="flex items-center gap-6 text-xs text-gray-300">
-                <a href="#privacy" class="hover:text-[#e8e6e1] transition-colors">Privacy</a>
-                <a href="#terms" class="hover:text-[#e8e6e1] transition-colors">Terms</a>
+                <a href="privacy.html" class="hover:text-[#e8e6e1] transition-colors">Privacy</a>
+                <a href="terms.html" class="hover:text-[#e8e6e1] transition-colors">Terms</a>
             </div>
         </div>
     </footer>
-
-    <!-- Privacy Policy -->
-    <div id="privacy" class="legal-modal" role="dialog" aria-label="Privacy Policy">
-        <div class="legal-inner">
-            <a href="#" class="text-xs tracking-widest uppercase text-[#c9a227]">&larr; Close</a>
-            <h2 class="font-playfair text-3xl text-[#e8e6e1] mt-6">Privacy Policy</h2>
-            <p class="text-sm mt-2">Last updated: December 21, 2026</p>
-
-            <h3>What we collect</h3>
-            <p>If you use the contact form, we receive the name, email address, inquiry type, and message you submit. We do not run advertising trackers on this site.</p>
-
-            <h3>How we use it</h3>
-            <p>We use your information only to respond to your inquiry, including festival, press, and screening requests. We do not sell or rent your information.</p>
-
-            <h3>Email lists</h3>
-            <p>If we offer email updates, we will add you only with your consent. Every message will include an unsubscribe link, and you can opt out at any time.</p>
-
-            <h3>Service providers</h3>
-            <p>Form submissions are delivered through a third-party form service, and this site loads fonts and icons from third-party providers (such as Google Fonts), which may receive your IP address when the page loads. Email-list tools, if used, will process your email address on our behalf.</p>
-
-            <h3>Retention and your choices</h3>
-            <p>We keep inquiries only as long as needed to respond and keep records of the film's business. You may ask us to access, correct, or delete your information at any time by emailing contact@scholasticaffair.film.</p>
-
-            <h3>Children</h3>
-            <p>This site is not directed to children under 13, and we do not knowingly collect their information.</p>
-
-            <h3>Contact</h3>
-            <p>Questions about this policy: contact@scholasticaffair.film.</p>
-        </div>
-    </div>
-
-    <!-- Terms of Use -->
-    <div id="terms" class="legal-modal" role="dialog" aria-label="Terms of Use">
-        <div class="legal-inner">
-            <a href="#" class="text-xs tracking-widest uppercase text-[#c9a227]">&larr; Close</a>
-            <h2 class="font-playfair text-3xl text-[#e8e6e1] mt-6">Terms of Use</h2>
-            <p class="text-sm mt-2">Last updated: December 21, 2026</p>
-
-            <h3>Ownership</h3>
-            <p>The film Scholastic Affair, along with this site's text, photographs, stills, artwork, and design, is owned by Jan-David Soutar and its contributors and is protected by copyright. All rights reserved.</p>
-
-            <h3>Permitted use</h3>
-            <p>You may view this site for personal, non-commercial purposes. Press may use promotional stills and descriptions to cover the film. Any other reproduction, distribution, or use requires written permission.</p>
-
-            <h3>Screeners</h3>
-            <p>Password-protected viewing links are provided for evaluation only. Please do not share, download, record, or publicly post them or their passwords.</p>
-
-            <h3>Disclaimer</h3>
-            <p>This site is provided "as is" without warranties of any kind. We are not liable for damages arising from your use of the site or from third-party links.</p>
-
-            <h3>Changes</h3>
-            <p>We may update these terms and the Privacy Policy from time to time. Continued use of the site means you accept the current version.</p>
-
-            <h3>Contact</h3>
-            <p>contact@scholasticaffair.film</p>
-        </div>
-    </div>
 
     <script>
         // Initialize Lucide icons
