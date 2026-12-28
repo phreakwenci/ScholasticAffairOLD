@@ -8,7 +8,7 @@
     <meta name="description" content="Scholastic Affair is a 9-minute 1950s noir thriller set in a rain-slicked campus parking lot, written and directed by Jan-David Soutar. A thesis film from MDLA Films.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Scholastic Affair | A Short Film by Jan-David Soutar">
-    <meta property="og:description" content="A 9-minute period noir thriller about power, secrets, and a stormy night in a campus parking lot.">
+    <meta property="og:description" content="One stormy night in the 1950s, a student calls her professor's bluff... and his wife. Watch the official trailer.">
     <meta property="og:image" content="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/Touched_up_Hero_Image-1-Large_Version.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#12121a">
@@ -650,44 +650,25 @@
 
                 <h2 class="font-playfair text-4xl md:text-5xl text-[#e8e6e1] mb-12">Watch the Trailer</h2>
 
-                <!-- Video Placeholder -->
-            <div class="relative aspect-video bg-[#1a1a2e] rounded-sm overflow-hidden group cursor-pointer" id="videoPlaceholder">
-            
-                <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/CLAPBOARD_2.png"
-                                     alt="Trailer thumbnail"
-                                     class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500">
-            
-                <div class="absolute inset-0 flex items-center justify-center z-30">
-                    <div
-                        class="w-20 h-20 md:w-24 md:h-24 rounded-full border-2 border-[#c9a227] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#c9a227]/10 flex items-center justify-center">
-                            <i data-lucide="play" class="w-8 h-8 md:w-10 md:h-10 text-[#c9a227] ml-1"></i>
-                        </div>
-                    </div>
+                <!-- Trailer Video: poster first, the YouTube player loads only when someone presses play -->
+                <div class="relative bg-black rounded-sm overflow-hidden group" style="aspect-ratio: 16 / 9;" id="trailerBox">
+                    <a href="https://www.youtube.com/watch?v=WBH0Z33EkbA" target="_blank" rel="noopener" id="trailerPlay" aria-label="Play the trailer"
+                        class="absolute inset-0 block w-full h-full cursor-pointer">
+                        <img src="trailer/scholastic-affair-trailer-cover-1920.jpg" srcset="trailer/scholastic-affair-trailer-cover-960.jpg 960w, trailer/scholastic-affair-trailer-cover-1920.jpg 1920w" sizes="(min-width: 1024px) 1024px, 100vw" width="1920" height="1080" alt="A Scholastic Affair, official trailer, with Elvis Nolasco and Tyler Hampton" loading="lazy" class="w-full h-full object-cover">
+                        <span style="left: 48.5%; top: 37%; margin: -1.375rem 0 0 -1.375rem;" class="absolute w-11 h-11 md:w-20 md:h-20 md:!-mt-10 md:!-ml-10 rounded-full border-2 border-[#c9a227] bg-[#12121a]/70 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="play" class="w-5 h-5 md:w-9 md:h-9 text-[#c9a227] ml-1"></i>
+                        </span>
+                    </a>
                 </div>
-            
-                <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 bg-gradient-to-t from-[#12121a]/60 to-transparent z-30">
-                    <p class="font-cinzel text-sm tracking-widest text-[#c9a227] uppercase mb-2">Fine Cut</p>
-                    <p class="text-xs text-gray-300">Access via Vimeo or Google Drive • Password protected</p>
-                </div>
-            
-                <div class="absolute inset-0 flex items-center justify-center bg-[#12121a]/40 group-hover:bg-[#12121a]/20 transition-colors z-20"
-                    id="comingSoonOverlay">
-                    <div class="text-center">
-                        <p class="font-playfair text-2xl md:text-3xl text-[#e8e6e1] mb-2 drop-shadow-lg">Coming Soon</p>
-                        <p class="text-sm text-gray-300 drop-shadow-md">Final color and sound in progress</p>
-                    </div>
-                </div>
-            </div> ```
                 <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs text-gray-400">
-                    <span class="flex items-center gap-2">
-                        <i data-lucide="lock" class="w-3 h-3"></i>
-                        Password Protected
-                    </span>
-                    <span class="hidden sm:inline text-[#c9a227]/30">|</span>
-                    <span>HD 1080p</span>
-                    <span class="hidden sm:inline text-[#c9a227]/30">|</span>
-                    <span>5.1 Surround Sound</span>
+                    <span>Official Trailer</span>
+                    <span class="text-[#c9a227]/30">|</span>
+                    <span>1:19</span>
+                </div>
+                <div class="mt-10 max-w-2xl mx-auto space-y-4">
+                    <p class="font-playfair text-2xl md:text-3xl italic text-[#e8e6e1]">The ultimate heartbreak leads to the ultimate revenge.</p>
+                    <p class="text-gray-300 leading-relaxed">One stormy night in the 1950s, a student calls her professor's bluff... and his wife.</p>
+                    <p class="text-gray-300 leading-relaxed">Nothing is as it seems in "A Scholastic Affair."</p>
                 </div>
             </div>
         </div>
@@ -915,14 +896,17 @@
             }
         });
 
-         // Video placeholder click
-        document.getElementById('videoPlaceholder').addEventListener('click', () => {
-            const overlay = document.getElementById('comingSoonOverlay');
-            if (overlay.style.display === 'none') {
-                // Show video embed
-            } else {
-                alert('The fine cut will be available soon. Contact us for screener access.');
-            }
+        // Trailer: swap the poster for the YouTube player on click
+        document.getElementById('trailerPlay').addEventListener('click', (e) => {
+            e.preventDefault();
+            const f = document.createElement('iframe');
+            f.src = 'https://www.youtube-nocookie.com/embed/WBH0Z33EkbA?autoplay=1&rel=0&playsinline=1';
+            f.title = 'A Scholastic Affair, official trailer';
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            f.referrerPolicy = 'strict-origin-when-cross-origin';
+            f.className = 'absolute inset-0 w-full h-full border-0';
+            document.getElementById('trailerBox').replaceChildren(f);
         });
     </script>
 </body>
