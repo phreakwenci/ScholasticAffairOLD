@@ -67,8 +67,10 @@
         h2.font-playfair { font-family: 'SA Sign','SA Names','Trebuchet MS',sans-serif !important; }
         p, blockquote { line-height: 1.75; }
         body { letter-spacing: .045em; word-spacing: .14em; }
+        @media (max-width: 520px) { .top-line { word-spacing: 0 !important; font-size: min(3.55vw, .8rem) !important; letter-spacing: .16em !important; white-space: nowrap; } }
+        section { overflow-x: clip; }
         .cast-card h3 { letter-spacing: 0; word-spacing: .08em; white-space: nowrap; }
-        .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.primary { font-family: 'SA Names','Trebuchet MS',sans-serif !important; font-weight: 400 !important; }
+        #contact#contact .ml-embedded button { font-family: 'SA Names','Trebuchet MS',sans-serif !important; font-weight: 400 !important; }
 
         /* Grain Overlay */
         .grain-overlay {
@@ -395,7 +397,7 @@
         <!-- Hero Content -->
         <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
             <div class="reveal">
-                <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227] mb-8 uppercase">A Short Film by Jan-David Soutar
+                <p class="top-line font-cinzel text-xs tracking-[0.5em] text-[#c9a227] mb-8 uppercase">A Short Film by Jan-David Soutar
                 </p>
 
                 <h1 class="mb-8">
