@@ -889,6 +889,17 @@
             }
         });
 
+        // The newsletter heading comes from MailerLite without the "A" of the title.
+        (() => {
+            const box = document.querySelector('.ml-embedded');
+            if (!box) return;
+            const fix = () => box.querySelectorAll('h4').forEach(h => {
+                if (h.textContent.trim() === 'Follow Scholastic Affair') h.textContent = 'Follow A Scholastic Affair';
+            });
+            new MutationObserver(fix).observe(box, { childList: true, subtree: true });
+            fix();
+        })();
+
         // Trailers in rotation. With one entry everybody sees it; with two or more, each visitor
         // starts on one at random, then gets the next one on every visit. Compare them in YouTube Studio.
         // To check one yourself, open the page with ?trailer=1, ?trailer=2 and so on.
