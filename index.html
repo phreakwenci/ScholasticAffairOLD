@@ -14,11 +14,6 @@
     <meta name="theme-color" content="#12121a">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2312121a'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23c9a227' font-family='serif'%3ESA%3C/text%3E%3C/svg%3E">
         <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap"
-        rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="preload" href="fonts/sa-sign-v006-wide.woff" as="font" type="font/woff" crossorigin>
     <style>
@@ -45,19 +40,20 @@
         }
 
         body {
-            font-family: 'Crimson Text', serif;
+            font-family: 'SA Names','Trebuchet MS',sans-serif;
+            font-synthesis: none;
             background-color: var(--noir-black);
             color: #e8e6e1;
             overflow-x: hidden;
         }
 
         .font-cinzel {
-            font-family: 'SA Names', 'Crimson Text', serif;
+            font-family: 'SA Names','Trebuchet MS',sans-serif;
             font-synthesis: none;
         }
 
         .font-playfair {
-            font-family: 'SA Sign', 'Crimson Text', serif;
+            font-family: 'SA Sign','SA Names','Trebuchet MS',sans-serif;
             font-synthesis: none;
             font-style: normal !important;
             letter-spacing: normal !important;
@@ -66,7 +62,13 @@
 
         .hero-title { display: block; width: min(94vw, 940px); height: auto; margin: 0 auto; max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
         .hero-video, #heroImage { filter: brightness(1.45) contrast(1.06); }
-        blockquote.font-playfair { line-height: 1.55 !important; }
+        /* Two fonts only: the sign script for the section titles, the credits lettering for everything else */
+        body, button, input, select, textarea, .ml-embedded, .ml-embedded * { font-family: 'SA Names','Trebuchet MS',sans-serif !important; font-style: normal !important; }
+        h2.font-playfair { font-family: 'SA Sign','SA Names','Trebuchet MS',sans-serif !important; }
+        p, blockquote { line-height: 1.75; }
+        body { letter-spacing: .045em; word-spacing: .14em; }
+        .cast-card h3 { letter-spacing: 0; word-spacing: .08em; white-space: nowrap; }
+        .ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-embedSubmit button.primary { font-family: 'SA Names','Trebuchet MS',sans-serif !important; font-weight: 400 !important; }
 
         /* Grain Overlay */
         .grain-overlay {
@@ -393,7 +395,7 @@
         <!-- Hero Content -->
         <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
             <div class="reveal">
-                <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227] mb-8 uppercase">A Jan-David Soutar Film
+                <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227] mb-8 uppercase">A Short Film by Jan-David Soutar
                 </p>
 
                 <h1 class="mb-8">
@@ -431,7 +433,7 @@
                 <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-8 uppercase">The Story</p>
 
                 <blockquote
-                    class="font-playfair text-2xl md:text-3xl lg:text-4xl leading-relaxed italic text-[#e8e6e1]/90">
+                    class="text-lg md:text-xl lg:text-2xl text-[#e8e6e1]/90" style="line-height:1.75">
                     “On a stormy night in a 1950s university parking lot, a student’s
                     <span class="text-[#8b2635]">misguided attempt</span> at exposing her professor in an affair goes
                     <span class="text-[#c9a227]">sideways</span> when she calls the professor’s bluff... and his wife.”
@@ -475,14 +477,10 @@
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-4">
-                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Student</p>
-                        </div>
                     </div>
-                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Tyler Hampton</h3>
-                    <p class="text-sm text-gray-300 italic">as Grace</p>
-                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The ambitious student with a dangerous plan.
-                    </p>
+                    <h3 class="text-base text-[#e8e6e1] mb-1">Tyler Hampton</h3>
+                    <p class="text-sm text-[#c9a227]">as Grace</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The student with a secret</p>
                 </div>
 
                 <!-- John -->
@@ -494,13 +492,10 @@
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-4">
-                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Professor</p>
-                        </div>
                     </div>
-                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Elvis Nolasco</h3>
-                    <p class="text-sm text-gray-300 italic">as John</p>
-                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The calculating professor hiding a secret.</p>
+                    <h3 class="text-base text-[#e8e6e1] mb-1">Elvis Nolasco</h3>
+                    <p class="text-sm text-[#c9a227]">as John</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The professor with everything to lose</p>
                 </div>
 
                 <!-- Claudia -->
@@ -512,13 +507,10 @@
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-4">
-                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Wife</p>
-                        </div>
                     </div>
-                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Adargiza De Los Santos</h3>
-                    <p class="text-sm text-gray-300 italic">as Claudia</p>
-                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">Whose arrival changes everything.</p>
+                    <h3 class="text-base text-[#e8e6e1] mb-1">Adargiza De Los Santos</h3>
+                    <p class="text-sm text-[#c9a227]">as Claudia</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The wife who knows more than she says</p>
                 </div>
 
                 <!-- Bobby -->
@@ -530,33 +522,25 @@
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-4">
-                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Disruptor</p>
-                        </div>
                     </div>
-                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Eric B. Anthony</h3>
-                    <p class="text-sm text-gray-300 italic">as Bobby</p>
-                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The charming disruptor caught in the
-                        crossfire.</p>
+                    <h3 class="text-base text-[#e8e6e1] mb-1">Eric B. Anthony</h3>
+                    <p class="text-sm text-[#c9a227]">as Bobby</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The fraternity brother who answered the call</p>
                 </div>
 
-                <!-- Mr. Puck -->
+                <!-- Puck -->
                 <div class="cast-card group reveal" style="transition-delay: 0.4s;">
                     <div class="relative overflow-hidden aspect-[3/4] mb-4">
                         <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/CLENT_BOWERS_1.jpg"
-                             alt="Clent Bowers as Mr. Puck"
+                             alt="Clent Bowers as Puck"
                              class="cast-image w-full h-full object-cover">
                         <div
                             class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60">
                         </div>
-                        <div class="absolute bottom-0 left-0 right-0 p-4">
-                            <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase">The Observer</p>
-                        </div>
                     </div>
-                    <h3 class="font-playfair text-xl text-[#e8e6e1] mb-1">Clent Bowers</h3>
-                    <p class="text-sm text-gray-300 italic">as Mr. Puck</p>
-                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">The omniscient observer lurking at the edge of
-                        the night.</p>
+                    <h3 class="text-base text-[#e8e6e1] mb-1">Clent Bowers</h3>
+                    <p class="text-sm text-[#c9a227]">as Puck</p>
+                    <p class="text-xs text-gray-400 mt-2 leading-relaxed">He knows all, but will he tell?</p>
                 </div>
             </div>
         </div>
@@ -578,16 +562,6 @@
                             <span class="text-[#e8e6e1] font-semibold">"A Scholastic Affair"</span> is a 9-minute
                             melodrama that unfolds in real-time on a stormy night, weaving together themes of gender,
                             power, and the devastating consequences of secrets exposed.
-                        </p>
-                        <p>
-                            Drawing from the shadow-soaked aesthetic of classic noir and the psychological intensity of
-                            Tennessee Williams, the film examines campus politics through a lens of moral
-                            ambiguity; where every character believes themselves justified, and no one escapes unscathed.
-                        </p>
-                        <p>
-                            Shot in meticulous period detail, the parking lot becomes a stage for power dynamics:
-                            fluorescent lights hum with tension, rain-slicked asphalt reflects fractured loyalties, and
-                            a single car becomes the crucible for lives forever altered.
                         </p>
                     </div>
 
@@ -683,7 +657,7 @@
                     <span>1:19</span>
                 </div>
                 <div class="mt-10 max-w-2xl mx-auto space-y-4">
-                    <p class="font-playfair text-2xl md:text-3xl italic text-[#e8e6e1]">The ultimate heartbreak leads to the ultimate revenge.</p>
+                    <p class="text-lg md:text-xl text-[#e8e6e1]">The ultimate heartbreak leads to the ultimate revenge.</p>
                     <p class="text-gray-300 leading-relaxed">One stormy night in the 1950s, a student calls her professor's bluff... and his wife.</p>
                     <p class="text-gray-300 leading-relaxed">Nothing is as it seems in "A Scholastic Affair."</p>
                 </div>
@@ -759,7 +733,7 @@
                     <div class="space-y-8">
                         <div>
                             <p class="font-cinzel text-xs tracking-widest text-[#c9a227] uppercase mb-3">Director</p>
-                            <p class="text-[#e8e6e1] font-playfair text-xl">Jan-David Soutar</p>
+                            <p class="text-[#e8e6e1]">Jan-David Soutar</p>
                             <p class="text-gray-400 text-sm mt-1">Writer / Director</p>
                         </div>
 
