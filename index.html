@@ -4,10 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scholastic Affair | A Short Film by Jan-David Soutar</title>
-    <meta name="description" content="Scholastic Affair is a 9-minute 1950s noir thriller set in a rain-slicked campus parking lot, written and directed by Jan-David Soutar. A thesis film from MDLA Films.">
+    <title>A Scholastic Affair | A Short Film by Jan-David Soutar</title>
+    <meta name="description" content="A Scholastic Affair is a 9-minute 1950s noir thriller set in a rain-slicked campus parking lot, written and directed by Jan-David Soutar. A thesis film from MDLA Films.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Scholastic Affair | A Short Film by Jan-David Soutar">
+    <meta property="og:title" content="A Scholastic Affair | A Short Film by Jan-David Soutar">
     <meta property="og:description" content="One stormy night in the 1950s, a student calls her professor's bluff... and his wife. Watch the official trailer.">
     <meta property="og:image" content="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/Touched_up_Hero_Image-1-Large_Version.png">
     <meta name="twitter:card" content="summary_large_image">
@@ -17,10 +17,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap"
         rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preload" href="fonts/sa-sign-v006-wide.woff" as="font" type="font/woff" crossorigin>
     <style>
+        /* The film's own lettering: Puck's sign script, and the block capitals from the credits */
+        @font-face { font-family: 'SA Sign'; src: url('fonts/sa-sign-v006-wide.woff') format('woff'); size-adjust: 130%; font-display: swap; }
+        @font-face { font-family: 'SA Names'; src: url('fonts/sa-names-v004.woff') format('woff'); size-adjust: 94%; font-display: swap; }
+
         :root {
             --noir-black: #12121a;
             --noir-charcoal: #1a1a2e;
@@ -47,12 +52,21 @@
         }
 
         .font-cinzel {
-            font-family: 'Cinzel', serif;
+            font-family: 'SA Names', 'Crimson Text', serif;
+            font-synthesis: none;
         }
 
         .font-playfair {
-            font-family: 'Playfair Display', serif;
+            font-family: 'SA Sign', 'Crimson Text', serif;
+            font-synthesis: none;
+            font-style: normal !important;
+            letter-spacing: normal !important;
+            line-height: 1.35 !important;
         }
+
+        .hero-title { display: block; width: min(94vw, 940px); height: auto; margin: 0 auto; max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
+        .hero-video, #heroImage { filter: brightness(1.45) contrast(1.06); }
+        blockquote.font-playfair { line-height: 1.55 !important; }
 
         /* Grain Overlay */
         .grain-overlay {
@@ -116,7 +130,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
-            .rain-container { display: none; }
+            .rain-container, .hero-video { display: none; }
         }
 
         /* Venetian Blind Effect */
@@ -313,7 +327,7 @@
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <a href="#hero"
                 class="font-cinzel text-sm tracking-widest text-[#c9a227] hover:text-[#e8e6e1] transition-colors">
-                SCHOLASTIC AFFAIR
+                A SCHOLASTIC AFFAIR
             </a>
 
             <!-- Desktop Navigation -->
@@ -356,12 +370,17 @@
     <!-- Hero Section -->
    <section id="hero" class="relative min-h-screen flex items-center justify-center venetian-blinds overflow-hidden bg-[#12121a]">
     <div class="absolute inset-0 z-0">
-        <img src="https://raw.githubusercontent.com/phreakwenci/ScholasticAffairOLD/MAIN_OLD/images/Touched_up_Hero_Image-1-Large_Version.png"
-             alt="MD>LA Films"
-             class="w-full h-full object-cover opacity-80" 
-             id="heroImage">
+        <!-- The rainy parking lot from the film, black and white, 5 second loop -->
+        <picture>
+            <source media="(max-aspect-ratio: 3/4)" srcset="hero/rain-lot-phone.jpg">
+            <img src="hero/rain-lot-1920.jpg" alt="" class="absolute inset-0 w-full h-full object-cover" id="heroImage">
+        </picture>
+        <video autoplay muted loop playsinline preload="auto" aria-hidden="true" class="hero-video absolute inset-0 w-full h-full object-cover">
+            <source media="(max-aspect-ratio: 3/4)" src="hero/rain-lot-phone.mp4" type="video/mp4">
+            <source src="hero/rain-lot-1920.mp4" type="video/mp4">
+        </video>
         
-        <div class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-60"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#12121a] via-transparent to-transparent opacity-40"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-[#12121a] via-transparent to-[#12121a] opacity-25"></div>
     </div>
 
@@ -374,12 +393,11 @@
         <!-- Hero Content -->
         <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
             <div class="reveal">
-                <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-8 uppercase">A Jan-David Soutar Film
+                <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227] mb-8 uppercase">A Jan-David Soutar Film
                 </p>
 
-                <h1 class="font-playfair text-6xl md:text-8xl lg:text-9xl font-bold mb-6 glow-text tracking-tight">
-                    <span class="text-[#e8e6e1]">SCHOLASTIC</span>
-                    <span class="italic text-[#8b2635] block mt-2">Affair</span>
+                <h1 class="mb-8">
+                    <img src="hero/title-1600.webp" srcset="hero/title-800.webp 800w, hero/title-1600.webp 1600w" sizes="(min-width: 1024px) 940px, 94vw" width="1600" height="602" alt="&quot;A Scholastic Affair&quot;" fetchpriority="high" class="hero-title">
                 </h1>
 
                 <div class="divider mx-auto mb-8"></div>
@@ -415,9 +433,9 @@
 
                 <blockquote
                     class="font-playfair text-2xl md:text-3xl lg:text-4xl leading-relaxed italic text-[#e8e6e1]/90">
-                    "On a stormy night in a 1950s university parking lot, a student's
+                    “On a stormy night in a 1950s university parking lot, a student’s
                     <span class="text-[#8b2635]">misguided attempt</span> at exposing her professor in an affair goes
-                    <span class="text-[#c9a227]">sideways</span> when she calls the professor's bluff... and his wife."
+                    <span class="text-[#c9a227]">sideways</span> when she calls the professor’s bluff... and his wife.”
                 </blockquote>
 
                 <div class="mt-12 flex items-center justify-center gap-8">
@@ -558,7 +576,7 @@
 
                     <div class="space-y-6 text-gray-300 leading-relaxed">
                         <p>
-                            <span class="text-[#e8e6e1] font-semibold">Scholastic Affair</span> is a 9-minute dramatic
+                            <span class="text-[#e8e6e1] font-semibold">"A Scholastic Affair"</span> is a 9-minute dramatic
                             thriller that unfolds in real-time on a stormy night, weaving together themes of gender,
                             power, and the devastating consequences of secrets exposed.
                         </p>
@@ -629,7 +647,7 @@
                             </div>
                             <div class="flex justify-between items-center py-3 border-b border-[#c9a227]/10">
                                 <span class="text-gray-300 text-sm">Producer(s)</span>
-                                <span class="text-[#e8e6e1] font-cinzel text-sm tracking-wider">Jan-David Soutar, Scott Tan, Megan Rippey</span>
+                                <span class="text-[#e8e6e1] font-cinzel text-sm tracking-wider text-right pl-6">Jan-David Soutar, Scott Tan, Megan Rippey</span>
                             </div>
                             <div class="flex justify-between items-center py-3">
                                 <span class="text-gray-300 text-sm">Original Score</span>
@@ -680,7 +698,7 @@
             <div class="text-center mb-12 reveal">
                 <p class="font-cinzel text-xs tracking-[0.5em] text-[#c9a227]/60 mb-4 uppercase">Recognition</p>
                 <h2 class="font-playfair text-3xl md:text-4xl text-[#e8e6e1]">Festival Circuit</h2>
-                <p class="text-gray-300 text-sm mt-4 max-w-xl mx-auto leading-relaxed">Scholastic Affair is finishing its festival-ready cut. Programmers and press can request a private screener below.</p>
+                <p class="text-gray-300 text-sm mt-4 max-w-xl mx-auto leading-relaxed">"A Scholastic Affair" is finishing its festival-ready cut. Programmers and press can request a private screener below.</p>
                 <a href="#contact" class="inline-block mt-6 text-xs tracking-widest uppercase text-[#c9a227] border border-[#c9a227]/40 px-6 py-3 hover:bg-[#c9a227] hover:text-[#12121a] transition-colors">Request a Screener</a>
             </div>
         </div>
@@ -701,8 +719,8 @@
                 <div class="reveal">
                     <form class="space-y-6" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
                         <input type="hidden" name="access_key" value="e3d5eebc-6980-444d-bc98-bb44ada4f436">
-                        <input type="hidden" name="subject" value="Scholastic Affair website inquiry">
-                        <input type="hidden" name="from_name" value="Scholastic Affair Website">
+                        <input type="hidden" name="subject" value="A Scholastic Affair website inquiry">
+                        <input type="hidden" name="from_name" value="A Scholastic Affair Website">
                         <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
                         <div>
                             <label for="cf-name" class="block text-xs tracking-widest uppercase text-[#c9a227] mb-2">Name</label>
@@ -783,7 +801,7 @@
     <footer class="relative py-12 px-6 border-t border-[#c9a227]/10">
         <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <div class="text-center md:text-left">
-                <p class="font-cinzel text-sm tracking-widest text-[#c9a227]">SCHOLASTIC AFFAIR</p>
+                <p class="font-cinzel text-sm tracking-widest text-[#c9a227]">A SCHOLASTIC AFFAIR</p>
                 <p class="text-xs text-gray-400 mt-1">© 2026 Jan-David Soutar. All rights reserved.</p>
             </div>
             <div class="flex items-center gap-6 text-xs text-gray-300">
@@ -896,11 +914,28 @@
             }
         });
 
+        // Trailers in rotation. With one entry everybody sees it; with two or more, each visitor
+        // is given one at random and keeps it on later visits. Compare them in YouTube Studio.
+        // To check one yourself, open the page with ?trailer=1, ?trailer=2 and so on.
+        const TRAILERS = [
+            { id: 'WBH0Z33EkbA', name: 'original' }
+        ];
+        const trailer = (() => {
+            const asked = TRAILERS[Number(new URLSearchParams(location.search).get('trailer')) - 1];
+            if (asked) return asked;
+            let saved = null;
+            try { saved = localStorage.getItem('saTrailer'); } catch (e) { /* storage blocked */ }
+            const pick = TRAILERS.find(t => t.name === saved) || TRAILERS[Math.floor(Math.random() * TRAILERS.length)];
+            if (TRAILERS.length > 1) { try { localStorage.setItem('saTrailer', pick.name); } catch (e) { /* storage blocked */ } }
+            return pick;
+        })();
+        document.getElementById('trailerPlay').href = 'https://www.youtube.com/watch?v=' + trailer.id;
+
         // Trailer: swap the poster for the YouTube player on click
         document.getElementById('trailerPlay').addEventListener('click', (e) => {
             e.preventDefault();
             const f = document.createElement('iframe');
-            f.src = 'https://www.youtube-nocookie.com/embed/WBH0Z33EkbA?autoplay=1&rel=0&playsinline=1';
+            f.src = 'https://www.youtube-nocookie.com/embed/' + trailer.id + '?autoplay=1&rel=0&playsinline=1';
             f.title = 'A Scholastic Affair, official trailer';
             f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
             f.allowFullscreen = true;
