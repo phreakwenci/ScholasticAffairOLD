@@ -656,7 +656,7 @@
                 <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs text-gray-400">
                     <span>Official Trailer</span>
                     <span class="text-[#c9a227]/30">|</span>
-                    <span>1:19</span>
+                    <span id="trailerTime">1:19</span>
                 </div>
                 <div class="mt-10 max-w-2xl mx-auto space-y-4">
                     <p class="text-lg md:text-xl text-[#e8e6e1]">The ultimate heartbreak leads to the ultimate revenge.</p>
@@ -893,7 +893,8 @@
         // is given one at random and keeps it on later visits. Compare them in YouTube Studio.
         // To check one yourself, open the page with ?trailer=1, ?trailer=2 and so on.
         const TRAILERS = [
-            { id: 'QmKl0hQTyw4', name: 'original' }
+            { id: 'QmKl0hQTyw4', name: 'original', time: '1:19' },
+            { id: 'kJ75inpq1wc', name: 'soul', time: '1:20' }
         ];
         const trailer = (() => {
             const asked = TRAILERS[Number(new URLSearchParams(location.search).get('trailer')) - 1];
@@ -905,6 +906,7 @@
             return pick;
         })();
         document.getElementById('trailerPlay').href = 'https://www.youtube.com/watch?v=' + trailer.id;
+        document.getElementById('trailerTime').textContent = trailer.time;
 
         // Trailer: swap the poster for the YouTube player on click
         document.getElementById('trailerPlay').addEventListener('click', (e) => {
