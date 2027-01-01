@@ -890,7 +890,7 @@
         });
 
         // Trailers in rotation. With one entry everybody sees it; with two or more, each visitor
-        // is given one at random and keeps it on later visits. Compare them in YouTube Studio.
+        // starts on one at random, then gets the next one on every visit. Compare them in YouTube Studio.
         // To check one yourself, open the page with ?trailer=1, ?trailer=2 and so on.
         const TRAILERS = [
             { id: 'QmKl0hQTyw4', name: 'original', time: '1:19' },
@@ -901,7 +901,8 @@
             if (asked) return asked;
             let saved = null;
             try { saved = localStorage.getItem('saTrailer'); } catch (e) { /* storage blocked */ }
-            const pick = TRAILERS.find(t => t.name === saved) || TRAILERS[Math.floor(Math.random() * TRAILERS.length)];
+            const last = TRAILERS.findIndex(t => t.name === saved);
+            const pick = TRAILERS[last < 0 ? Math.floor(Math.random() * TRAILERS.length) : (last + 1) % TRAILERS.length];
             if (TRAILERS.length > 1) { try { localStorage.setItem('saTrailer', pick.name); } catch (e) { /* storage blocked */ } }
             return pick;
         })();
